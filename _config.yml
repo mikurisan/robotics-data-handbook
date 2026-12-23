@@ -1,8 +1,8 @@
-title: Just the Docs Template
-description: A starter template for a Jeykll site using the Just the Docs theme!
+title: 具身数据手册
+description: 从日常动作出发，认识机器人学习所需的数据与经验。
+lang: zh-CN
 theme: just-the-docs
-
-url: https://just-the-docs.github.io
-
-aux_links:
-  Template Repository: https://github.com/just-the-docs/just-the-docs-template
+url: https://mikurisan.github.io
+baseurl: /robotics-data-handbook
+repo_url: https://github.com/mikurisan/robotics-data-handbook
+exclude: [README.md, LICENSE, Gemfile, Gemfile.lock, vendor]

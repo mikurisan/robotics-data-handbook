@@ -1,35 +1,177 @@
 ---
-title: Home
-layout: home
+layout: essay
+title: 机器人如何学会做事？——具身数据的发展现状
+headline: 机器人如何<br>学会做事？
+chapter: '01'
+topic: 具身数据的发展现状
+description: 从倒一杯水开始，看看机器人从哪里获得经验，又怎样把经验用在陌生的厨房里。
+updated: '2026-12-23'
+minutes: 12
+cover: /assets/images/pour.svg
+cover_alt: 日常任务示意：一台机械臂夹住透明水瓶，转动手腕，把水倒进橙色杯子。
 ---
 
-This is a *bare-minimum* template to create a Jekyll site that uses the [Just the Docs] theme. You can easily set the created site to be published on [GitHub Pages] – the [README] file explains how to do that, along with other details.
+## 倒杯水有多难？
+{: #pouring }
 
-If [Jekyll] is installed on your computer, you can also build and preview the created site *locally*. This lets you test changes before committing them, and avoids waiting for GitHub Pages.[^1] And you will be able to deploy your local build to a different platform than GitHub Pages.
+请你给我倒半杯水。桌上有一瓶已经拧开盖子的矿泉水，杯子就在旁边。
 
-More specifically, the created site:
+你拿起瓶子，发现瓶身比想象中软，便松了松手。水刚倒进去，你又把瓶口压低了一点，免得水花溅出来。快到半杯时，你已经开始把瓶子往回收了。
 
-- uses a gem-based approach, i.e. uses a `Gemfile` and loads the `just-the-docs` gem
-- uses the [GitHub Pages / Actions workflow] to build and publish the site on GitHub Pages
+这几次调整，你可能一次都没留意。可要是教机器人照着做，恰恰是这些细节最难说清楚。**怎样才算捏得太紧？看到水面升到哪里，就该开始收手？**
 
-Other than that, you're free to customize sites that you create with this template, however you like. You can easily change the versions of `just-the-docs` and Jekyll it uses, as well as adding further plugins.
+一种教法是让人先做给它看。把当时看到的情形、手上做的动作和随后的变化一起记下来，机器人就有了可以学习的例子。
 
-[Browse our documentation][Just the Docs] to learn more about how to use this theme.
+**具身数据，就是关于身体如何感知环境、采取行动，又怎样受到环境反馈的记录。** 这里的身体可以是一台机械臂，也可以是做示范的人。本文聚焦机器人动手操作物体时用到的数据。
 
-To get started with creating a site, simply:
+今天，研究团队已经能汇集上百万次机器人操作记录，也能用人类的第一视角视频训练机械手。但要判断一台机器人能不能在你家倒好半杯水，还得看看这些记录里到底有什么，以及最后怎么考它。[^openx][^ego]
 
-1. click "[use this template]" to create a GitHub repository
-2. go to Settings > Pages > Build and deployment > Source, and select GitHub Actions
+## 一次操作，留下了什么？
+{: #trajectory }
 
-If you want to maintain your docs in the `docs` directory of an existing project repo, see [Hosting your docs from an existing project repo](https://github.com/just-the-docs/just-the-docs-template/blob/main/README.md#hosting-your-docs-from-an-existing-project-repo) in the template README.
+把刚才的场景换成一台机械臂。它的手腕上装着摄像头，末端是一只可以开合的两指夹爪。现在，我们把它拿起瓶子的一小段过程放慢。
 
-----
+{% include trajectory.html %}
 
-[^1]: [It can take up to 10 minutes for changes to your site to publish after you push the changes to GitHub](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/creating-a-github-pages-site-with-jekyll#creating-your-site).
+横着看，瓶子从桌上移到了半空。竖着看，同一时刻发生的几件事对应了起来：摄像头看到了什么，夹爪张开多宽，控制器又发出了什么指令。把这些信息按时间排好，就得到了一条**操作轨迹**。这里的“轨迹”比地图上的路线丰富得多。[^agibot26]
 
-[Just the Docs]: https://just-the-docs.github.io/just-the-docs/
-[GitHub Pages]: https://docs.github.com/en/pages
-[README]: https://github.com/just-the-docs/just-the-docs-template/blob/main/README.md
-[Jekyll]: https://jekyllrb.com
-[GitHub Pages / Actions workflow]: https://github.blog/changelog/2022-07-27-github-pages-custom-github-actions-workflows-beta/
-[use this template]: https://github.com/just-the-docs/just-the-docs-template/generate
+留意图中间那一列。发出了“向上抬”的指令，瓶子就一定会离开桌面吗？如果夹爪没夹牢，手臂照样会上升，瓶子却留在原地。所以，**指令记录的是打算做什么，下一刻的观测才告诉我们实际发生了什么。**
+
+根据任务需要，采集者还可以附上“倒半杯水”这样的语言指令，记录接触时的压力，或在结束时标明有没有洒水。这些信息并非每套设备都能采到，也并非每个数据集都提供。
+
+有了示范，就可以让模型练习回答一个问题：“在这样的画面和身体状态下，示范者接下来怎么动？”这类从示范中学习动作的方法叫**模仿学习**。真正执行时，机器人一边行动，一边接收新的画面，再据此调整动作。要是杯子挪了位置，它就有机会改变原来的路线。[^scale]
+
+## 看视频能学会吗？
+{: #video }
+
+不妨拍一段自己倒水的视频，再把画面停在水瓶刚刚离开桌面的那一帧。你很容易看出手握在瓶身中间，却很难说出手指施加了多大的力。把画面放得再大，也找不到一台机械臂各个关节的控制指令。
+
+另一个难题是身体不同。人可以用拇指和其余四指环抱瓶身，两指夹爪只能从两侧夹住它。要让机器人从视频里学到有用的东西，就得找到两种身体都能做到的部分。
+
+<figure class="compare">
+  <div><b>人手的做法</b>手指环抱瓶身，转动手腕。</div>
+  <div><b>夹爪的做法</b>两侧夹住瓶身，转动机械臂末端。</div>
+  <div><b>可以共用的线索</b>瓶口先移到杯口上方，再逐渐向下倾斜。</div>
+  <figcaption>图 02　换一双手，瓶口和杯口的相对位置仍然有用。</figcaption>
+</figure>
+
+这给人类视频提供了一种用法。2026 年的 EgoScale 研究先用超过两万小时、带有动作标注的第一视角人类视频训练模型，再用相互对应的人和机器人数据，帮助模型把人的经验用到机械手上。研究团队在实机任务中观察到了改善。这里有两个容易忽略的条件：视频经过动作标注，训练也包含了从人到机器的转换步骤。[^ego]
+
+因此，看到“用了多少小时视频”时，可以接着问：画面之外还记录了什么？训练时又怎样让机器人用得上这些信息？
+
+## 经验从哪里来？
+{: #collection }
+
+如果你负责教这台机械臂倒水，可以从四个入口收集经验。它们可以搭配使用，区别在于谁来做、在哪里做，以及能留下哪些记录。
+
+{% include methods.html %}
+
+### 人操控真实的机器人
+
+操作者用手柄或另一套控制设备带着机械臂完成动作，这叫**遥操作**。优点是示范时用的就是机器人自己的身体。它的手腕能转多远、夹爪会不会撞上杯沿，操作时就能发现。代价也很具体：每次练习之后，要有人摆好桌子、检查设备，必要时还得擦干洒出来的水。换一间厨房，这些准备工作又要做一遍。[^droid]
+
+### 人拿着工具做示范
+
+也可以把便携的采集工具带进厨房。比如 UMI 是一套装有摄像头的手持夹爪，人握着它直接夹起物体，研究人员再从记录中还原夹爪的运动和开合。这样不用把整台机械臂搬到每个现场。至于采回来的动作，仍得检查机器人能否够到、能否以相应的速度完成。[^umi]
+
+### 在虚拟场景里生成新练习
+
+如果把瓶子向左挪十厘米，伸手的位置也应该向左移；但杯子没动，对准杯口的动作就不能跟着平移。可以把示范拆成几段，分别参照瓶子和杯子的位置调整，再放进模拟环境里试一遍。
+
+MimicGen 团队用类似思路，从不到 200 次人工示范出发，在模拟器和现实环境中合计生成了超过 5 万次示范，涉及 18 项任务。这些数字展示了少量示范能衍生出多少新练习。至于虚拟瓶子和真实瓶子受力后会不会同样变形，还得另外检验。[^mimic]
+
+### 让机器人尝试，必要时由人接手
+
+示范者可能从来没把瓶口移到杯子外面，机器人自己做时却会。如果这时有人接手，把瓶口往回挪一点，这段记录就能展示一次正常示范里很少出现的动作：**出错之后怎么补救**。
+
+Physical Intelligence 在 2025 年公布的 RECAP 研究中，把人工示范、机器人自己执行的记录和专家中途接管的片段一起用于训练，并在叠衣、组装纸盒和制作咖啡等任务中进行了验证。[^recap]
+
+## 行业积累了多少数据？
+{: #scale }
+
+只看条数，2023 年的 Open X-Embodiment 和 2025 年的 AgiBot World 都过了百万。但前者汇集了不同实验室已有的记录，后者则建立了一套标准化的采集和人工核验流程。相同的数量级，背后是两种组织数据的办法。[^openx][^agibot]
+
+把这两项工作与另外两个公开项目放在一起看，就能看到研究者还在关心什么。
+
+<figure class="timeline">
+  <ol>
+    <li><time>2023</time><b>Open X-Embodiment</b>能否共享不同身体的经验？33 个实验室汇集了 22 种机器人形态的操作数据，合计超过 100 万个回合。<a href="#fn:openx">来源</a></li>
+    <li><time>2024</time><b>DROID</b>能否多去一些真实场景？50 名采集者花了 12 个月，在 564 个场景中录下约 7.6 万条示范轨迹，共 350 小时。<a href="#fn:droid">来源</a></li>
+    <li><time>2025</time><b>AgiBot World</b>一套采集体系能覆盖多少工作？项目论文报告了 5 类应用场景、217 项任务和超过 100 万条操作轨迹。<a href="#fn:agibot">来源</a></li>
+    <li><time>2026</time><b>AgiBot World 2026</b>能否定位到出错的那一刻？数据格式支持分步指令，以及错误、成功和人工干预等关键帧标注。<a href="#fn:agibot26">来源</a></li>
+  </ol>
+  <figcaption>图 04　按论文或项目说明的公开年份排列。各项目的统计范围不同，不能连成一条增长曲线。</figcaption>
+</figure>
+
+数据采集也有了专门的场地。国家数据局 2025 年 10 月发布的上海案例中，国家地方共建人形机器人创新中心建起了超过 5,000 平方米的训练场，引入超过 100 台机器人。按案例当时披露的口径，已累计形成超过 100 万条真机数据，存储量为 2.5 PB。[^nda]
+
+训练场为什么需要这么大？除了摆下机器，还要搭出工业制造、生活服务等不同场景。采集者在现场完成任务，其他人还要把不同品牌机器人记录的图像、关节位置和文字说明整理到一起，检查它们能不能对应上。[^nda]
+
+### 一条记录到底有多长？
+
+AgiBot World 2026 的数据说明给了一个很直观的例子：原本两段操作，一段包含一项任务，另一段包含四项。如果按每条指令切分，两段就成了五段。机器人没有多动一下，条数却变成了原来的两倍半。[^agibot26]
+
+<figure class="split">
+  <b>按完整操作计数 · 2 段</b>
+  <div><span>操作一</span><span>操作二</span></div>
+  <b>按单条指令计数 · 5 段</b>
+  <div><span>指令 1</span><span>指令 2</span><span>指令 3</span><span>指令 4</span><span>指令 5</span></div>
+  <figcaption>图 05　同一批记录的两种切法。色块表示归属，宽度不代表实际时长。</figcaption>
+</figure>
+
+同理，多装一台摄像头，存储量会增加，练习次数却没有变化。描述规模时，条数告诉我们怎样分段，小时数告诉我们录了多久，场景和物体的种类才开始回答机器人见过哪些变化。
+
+## 换个瓶子，还能做好吗？
+{: #experiment }
+
+现在假设我们只够做四百多次示范。你会选 4 种瓶子，每种反复练一百多次；还是找来 32 种，每种只练十几次？
+
+答案取决于考试。假如考场上放的是从没见过的瓶子，我们关心的就是**泛化能力**：学到的办法，换个对象还能不能用？
+
+一项研究真的做了这场考试。研究人员用前面介绍的 UMI 手持夹爪采集示范，在同一环境里分别用 4 种、8 种、16 种或 32 种瓶子训练机器人，再拿出 8 个训练时没见过的瓶子，每个试 5 次。下面从论文的原始表格里挑出示范总量相近的四组，比较它们在这 40 次测试中的平均表现。[^scale]
+
+{% include scores.html %}
+
+从 4 种换到 8 种，平均分还略低了一点。到 16 种和 32 种时，得分才明显高于前两组。在这组实验里，**总练习量相近时，把练习分给更多种瓶子，有助于机器人应对陌生瓶子**。这组结果没有告诉我们每多一种瓶子能提高几分，也没有给出适用于所有任务的最佳数量。
+
+还有一个比 8.25 分更值得留心的细节，藏在论文附录里。
+
+> 测试时，研究人员把瓶盖拧紧了。一滴水也没有倒出来。[^scale]
+
+这场考试分三步：能否稳稳拿起瓶子，倾斜时瓶口能否对准杯子，最后能否把瓶子放回指定的红色杯垫。每步最高 3 分。这样评分，即使机器人最后放歪了瓶子，也能看出它前两步有没有学会。
+
+所以 8.25 分是动作评分，不能读成倒水成功率。至于开头那句“倒半杯水”，还需要新的测试：打开瓶盖，测量杯中实际有多少水，再看看桌面上洒了多少。
+
+## 下一次，该练什么？
+{: #next }
+
+假设打开瓶盖后，机器人第一次就把水洒了。回放录像，发现它抓的是软塑料瓶，刚一用力，水就从瓶口挤了出来。即便再收集一万次硬瓶示范，也可能很少遇到这种情况。
+
+这时可以换个顺序：先找出失败发生在哪一步，再决定下一批要收集什么。
+
+<figure class="loop">
+  <ol><li><b>发现问题</b>软瓶受压喷水</li><li><b>补充示范</b>换瓶身，调握力</li><li><b>重新训练</b>学习调整动作</li><li><b>留出新瓶复测</b>测水量，查洒漏</li></ol>
+  <figcaption>图 07　一次改进方案示意。若仍然失败，就从新的失败记录开始下一轮。</figcaption>
+</figure>
+
+这也是看待具身数据发展的一种办法。人类视频能带来更多生活场景，仿真能让同一动作在许多条件下重试，真机记录能暴露接触时的意外，人工接管则可能留下补救的办法。哪种经验更值得采，取决于机器人究竟卡在了哪里。
+
+以后再看到一台机器人端起水瓶，不妨看看演示之外的三件事：**训练时见过这只瓶子吗？换了厨房试过几次？最后量过杯里的水吗？**
+
+毕竟，你要的是半杯水。
+
+## 参考资料
+{: #sources }
+
+资料核对至 2026 年 12 月 23 日。项目规模采用各自发布时的口径。封面及过程图为原创示意，实验图按原论文数据重绘。
+
+[^openx]: Google DeepMind（2023），[Scaling up learning across many different robot types](https://deepmind.google/blog/scaling-up-learning-across-many-different-robot-types/)。Open X-Embodiment 发布说明。
+[^ego]: Zheng 等（2026），[EgoScale](https://arxiv.org/abs/2602.16710)。第一视角人类数据与机械手训练，预印本。
+[^agibot26]: AgiBot World（2026），[官方数据集说明](https://huggingface.co/datasets/agibot-world/AgiBotWorld2026)。见 Features Schema、Optional Annotation Fields 和 Two Usage Modes。
+[^scale]: [Data Scaling Laws in Imitation Learning for Robotic Manipulation](https://arxiv.org/html/2410.18647v1)（2024，v1）。第 4.1 节说明采样与测试，附录 D.1 说明瓶盖和评分规则，附录 G.3 表 4 列出原始分数。
+[^droid]: Khazatsky 等（2024），[DROID](https://arxiv.org/abs/2403.12945)。分布式采集与场景覆盖。
+[^umi]: Chi 等（2024），[Universal Manipulation Interface](https://arxiv.org/abs/2402.10329)。手持夹爪与动作迁移。
+[^mimic]: Mandlekar 等（2023），[MimicGen](https://mimicgen.github.io/)。项目页含轨迹变换与生成示例。
+[^recap]: Physical Intelligence 等（2025），[π*₀.₆: a VLA That Learns From Experience](https://arxiv.org/abs/2511.14759)。RECAP 方法及真机评测。
+[^agibot]: AgiBot World Contributors 等（2025），[AgiBot World Colosseo](https://arxiv.org/abs/2503.06669)。项目规模见摘要。
+[^nda]: 国家数据局（2025 年 10 月 31 日），[高质量数据集典型案例：人形机器人具身操作数据集](https://www.nda.gov.cn/sjj/ywpd/szkjyjcss/1031/20251031193216150911981_pc.html)。数据由案例申报单位提供。

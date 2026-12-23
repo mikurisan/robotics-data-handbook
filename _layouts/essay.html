@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} · {{ site.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/assets/images/mark.svg' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/essay.css' | relative_url }}">
+</head>
+<body id="top">
+  <header><div class="wrap topbar">
+    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/mark.svg' | relative_url }}" width="31" height="31" alt="">{{ site.title }}</a>
+    <a href="#sources">参考资料</a>
+    <a class="repo" href="{{ site.repo_url }}">GitHub <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M3 3h8v8" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>
+  </div></header>
+  <main class="wrap">
+    <div class="cover">
+      <div>
+        <div class="kicker">第 {{ page.chapter }} 篇<span></span>{{ page.topic }}</div>
+        <h1>{{ page.headline }}</h1>
+        <p>{{ page.description }}</p>
+        <div class="meta"><time datetime="{{ page.updated }}">{{ page.updated | date: '%Y 年 %m 月 %d 日' }}</time>　/　阅读约 {{ page.minutes }} 分钟</div>
+      </div>
+      <img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt }}" width="620" height="410">
+    </div>
+    <div class="reading">
+      <nav aria-label="本篇目录">
+        <details open>
+          <summary>本篇目录</summary>
+          <ol>
+            {% assign sections = content | split: '<h2 id="' %}
+            {% for section in sections offset:1 %}
+              {% assign heading = section | split: '</h2>' | first | split: '">' %}
+              <li><a href="#{{ heading.first }}">{{ heading.last | strip_html }}</a></li>
+            {% endfor %}
+          </ol>
+        </details>
+      </nav>
+      <article>{{ content }}</article>
+    </div>
+  </main>
+  <footer class="wrap"><span>{{ site.title }}　/　第 {{ page.chapter }} 篇</span><a href="#top">返回顶部 ↑</a></footer>
+  <script>
+    const menu = document.querySelector('nav details');
+    const small = matchMedia('(max-width: 900px)');
+    const adapt = () => { menu.open = !small.matches; };
+    adapt();
+    small.addEventListener('change', adapt);
+    const links = Array.from(menu.querySelectorAll('a'));
+    const headings = links.map(link => document.getElementById(link.hash.slice(1)));
+    function highlight() {
+      let current = 0;
+      headings.forEach((heading, i) => {
+        if (heading.getBoundingClientRect().top <= 110) current = i;
+      });
+      if (innerHeight + scrollY >= document.body.scrollHeight - 2) current = links.length - 1;
+      links.forEach((link, i) => {
+        if (i === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    highlight();
+    addEventListener('scroll', highlight, {passive:true});
+  </script>
+</body>
+</html>
