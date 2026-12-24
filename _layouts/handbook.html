@@ -46,10 +46,21 @@
     <a href="{{ ui.prefix | append: '/glossary/' | relative_url }}"{% if chinese == '/glossary/' %} aria-current="page"{% endif %}>{{ ui.glossary }}</a>
     <a href="{{ ui.prefix | append: '/references/' | relative_url }}"{% if chinese == '/references/' %} aria-current="page"{% endif %}>{{ ui.references }}</a>
     <a class="repo" href="{{ site.repo_url }}">GitHub <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M3 3h8v8" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>
-    <div class="languages" role="group" aria-label="{{ ui.language }}">
-      <a href="{{ english | relative_url }}" lang="en" hreflang="en"{% if page.lang == 'en' %} aria-current="true"{% endif %}>English</a>
-      <a href="{{ chinese | relative_url }}" lang="zh-CN" hreflang="zh-CN"{% if page.lang == 'zh-CN' %} aria-current="true"{% endif %}>中文</a>
-    </div>
+    <details class="languages">
+      <summary aria-label="{{ ui.language }}: {{ ui.language_name }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/>
+        </svg>
+        {{ ui.language_name }}
+        <svg class="chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+        </svg>
+      </summary>
+      <div class="language-options">
+        <a href="{{ english | relative_url }}" lang="en" hreflang="en"{% if page.lang == 'en' %} aria-current="true"{% endif %}>{{ site.data.i18n.en.language_name }}</a>
+        <a href="{{ chinese | relative_url }}" lang="zh-CN" hreflang="zh-CN"{% if page.lang == 'zh-CN' %} aria-current="true"{% endif %}>{{ site.data.i18n['zh-CN'].language_name }}</a>
+      </div>
+    </details>
   </div></header>
   <main class="wrap">{{ content }}</main>
   <footer class="wrap">
@@ -57,13 +68,26 @@
     <a href="#top">{{ ui.top }} ↑</a>
   </footer>
   <script>
-    const languages = document.querySelectorAll('.languages a');
+    const picker = document.querySelector('.languages');
+    const languages = picker.querySelectorAll('a');
+    function closeOutside(event) {
+      if (!picker.contains(event.target)) picker.open = false;
+    }
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    picker.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && picker.open) {
+        picker.open = false;
+        picker.querySelector('summary').focus();
+      }
+    });
     function syncLinks() {
       languages.forEach(link => { link.hash = location.hash; });
     }
     syncLinks();
     addEventListener('hashchange', syncLinks);
     languages.forEach(link => link.addEventListener('click', () => {
+      picker.open = false;
       try { localStorage.setItem('robotics-handbook.lang', link.lang); } catch { /* Private browsing */ }
     }));
   </script>
