@@ -1,13 +1,12 @@
-{% assign chart = site.data.i18n[page.lang].scores %}
 <figure class="scores">
   <div>
-    <strong>{{ chart.heading }}</strong>
-    <p>{{ chart.metric }}<span>{{ chart.average }}</span></p>
+    <strong>How well did the robot handle unfamiliar bottles?</strong>
+    <p>Training bottles / share of demos per bottle<span>Mean score out of 9</span></p>
     {% assign results = '4,100,6.425|8,50,6.325|16,25,7.425|32,12.5,8.250' | split: '|' %}
     {% for result in results %}
       {% assign row = result | split: ',' %}
-      <div class="bar"><b>{{ row[0] }}{{ chart.unit }}</b><span>{{ row[1] }}%</span><i style="width:{{ row[2] | times: 100.0 | divided_by: 9 | round: 3 }}%"></i><strong>{{ row[2] }}</strong></div>
+      <div class="bar"><b>{{ row[0] }}</b><span>{{ row[1] }}%</span><i style="width:{{ row[2] | times: 100.0 | divided_by: 9 | round: 3 }}%"></i><strong>{{ row[2] }}</strong></div>
     {% endfor %}
   </div>
-  <figcaption>{{ chart.caption }} <a href="#fn:scale">{{ chart.source }}</a></figcaption>
+  <figcaption>Fig. 06 · Four results from Appendix G.3, Table 4. Researchers collected 120 demonstrations per bottle type, discarded invalid recordings, then sampled the percentages shown. The totals are close, not identical. A full bar represents 9 points. <a href="#fn:scale">See source</a></figcaption>
 </figure>

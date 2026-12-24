@@ -1,175 +1,174 @@
 ---
 layout: essay
-lang: zh-CN
 permalink: /chapters/overview/
-title: 机器人如何学会做事？——具身数据的发展现状
-headline: 机器人如何<br>学会做事？
+title: How do robots learn to do things? The state of robotics data
+headline: How do robots learn to do things?
 chapter: '01'
-topic: 具身数据的发展现状
-description: 从倒一杯水开始，看看机器人从哪里获得经验，又怎样把经验用在陌生的厨房里。
+topic: The state of robotics data
+description: Where does a robot get the experience it needs to pour water? And what happens when you move it to a new kitchen?
 updated: '2026-12-23'
-minutes: 12
+minutes: 10
 cover: /assets/images/pour.svg
-cover_alt: 日常任务示意：一台机械臂夹住透明水瓶，转动手腕，把水倒进橙色杯子。
+cover_alt: A robot arm tilts a clear plastic bottle and pours water into an orange cup.
 ---
 
-## 倒杯水有多难？
+## How hard is it to pour water?
 {: #pouring }
 
-请你给我倒半杯水。桌上有一瓶已经拧开盖子的矿泉水，杯子就在旁边。
+Could you fill this cup halfway? There’s a bottle of water on the table next to it. The cap is already off.
 
-你拿起瓶子，发现瓶身比想象中软，便松了松手。水刚倒进去，你又把瓶口压低了一点，免得水花溅出来。快到半杯时，你已经开始把瓶子往回收了。
+You pick up the bottle. It’s softer than you expected, so you ease your grip. As the water starts to flow, you lower the neck a little to keep it from splashing. Before the cup is half full, you’re already tipping the bottle back.
 
-这几次调整，你可能一次都没留意。可要是教机器人照着做，恰恰是这些细节最难说清楚。**怎样才算捏得太紧？看到水面升到哪里，就该开始收手？**
+You may not have noticed a single one of those adjustments. Try teaching a robot to make them, though, and the hardest parts are the ones you barely thought about. **How tight is too tight? How high should the water be when you start tipping the bottle back?**
 
-一种教法是让人先做给它看。把当时看到的情形、手上做的动作和随后的变化一起记下来，机器人就有了可以学习的例子。
+One way to teach the robot is to show it. Record what you could see, what your hand did, and what changed as a result. Now the robot has an example to learn from.
 
-**具身数据，就是关于身体如何感知环境、采取行动，又怎样受到环境反馈的记录。** 这里的身体可以是一台机械臂，也可以是做示范的人。本文聚焦机器人动手操作物体时用到的数据。
+**Embodied data records how a body senses its surroundings, acts on them, and responds to what happens next.** The body could belong to a robot or to the person giving a demonstration. In this chapter, we’ll focus on the data robots use to handle objects.
 
-今天，研究团队已经能汇集上百万次机器人操作记录，也能用人类的第一视角视频训练机械手。但要判断一台机器人能不能在你家倒好半杯水，还得看看这些记录里到底有什么，以及最后怎么考它。[^openx][^ego]
+Research teams have pooled more than a million recordings of robots in action. They’ve also trained robotic hands using first-person videos of people at work. To tell whether a robot could fill a cup halfway in your kitchen, we need to look inside those recordings and see how researchers test what the robot learned.[^openx][^ego]
 
-## 一次操作，留下了什么？
+## What does a robot record?
 {: #trajectory }
 
-把刚才的场景换成一台机械臂。它的手腕上装着摄像头，末端是一只可以开合的两指夹爪。现在，我们把它拿起瓶子的一小段过程放慢。
+Picture a robotic arm with a camera on its wrist and two fingers that open and close. Together, those fingers form a gripper. Let’s slow down the moment it picks up the bottle.
 
 {% include trajectory.html %}
 
-横着看，瓶子从桌上移到了半空。竖着看，同一时刻发生的几件事对应了起来：摄像头看到了什么，夹爪张开多宽，控制器又发出了什么指令。把这些信息按时间排好，就得到了一条**操作轨迹**。这里的“轨迹”比地图上的路线丰富得多。[^agibot26]
+Read across the diagram and you’ll see the bottle rise off the table. Read down a column and you’ll see what happened at a single moment: what the camera saw, how far apart the fingers were, and what command the controller sent. Put those moments in order and you have a **trajectory**. It tells you much more than a line tracing a path on a map.[^agibot26]
 
-留意图中间那一列。发出了“向上抬”的指令，瓶子就一定会离开桌面吗？如果夹爪没夹牢，手臂照样会上升，瓶子却留在原地。所以，**指令记录的是打算做什么，下一刻的观测才告诉我们实际发生了什么。**
+Look at the middle column. Does “Lift” mean the bottle is about to leave the table? If the gripper hasn’t got a good hold, the arm will rise while the bottle stays put. **A command tells us what the robot was supposed to do. The next observation tells us what actually happened.**
 
-根据任务需要，采集者还可以附上“倒半杯水”这样的语言指令，记录接触时的压力，或在结束时标明有没有洒水。这些信息并非每套设备都能采到，也并非每个数据集都提供。
+The team might also save a spoken or written instruction like “Fill the cup halfway,” record contact pressure, or note whether any water spilled. Not every setup can measure all of these things, and not every dataset includes them.
 
-有了示范，就可以让模型练习回答一个问题：“在这样的画面和身体状态下，示范者接下来怎么动？”这类从示范中学习动作的方法叫**模仿学习**。真正执行时，机器人一边行动，一边接收新的画面，再据此调整动作。要是杯子挪了位置，它就有机会改变原来的路线。[^scale]
+A model can now practice answering a question: “Given this view and this position of the arm, what would the demonstrator do next?” Learning how to act from examples like these is called **imitation learning**. As the robot moves, it gets new images and can adjust its actions. If someone shifts the cup, the robot has a chance to change course.[^scale]
 
-## 看视频能学会吗？
+## Can a robot learn from video?
 {: #video }
 
-不妨拍一段自己倒水的视频，再把画面停在水瓶刚刚离开桌面的那一帧。你很容易看出手握在瓶身中间，却很难说出手指施加了多大的力。把画面放得再大，也找不到一台机械臂各个关节的控制指令。
+Film yourself pouring water. Pause just as the bottle leaves the table. It’s easy to see that you’re holding it around the middle. How hard are you squeezing? That’s harder to tell. And no amount of zooming in will reveal the commands a robot would need to send to each joint.
 
-另一个难题是身体不同。人可以用拇指和其余四指环抱瓶身，两指夹爪只能从两侧夹住它。要让机器人从视频里学到有用的东西，就得找到两种身体都能做到的部分。
+There’s also the matter of anatomy. Your thumb and four fingers can wrap around the bottle. A two-finger gripper can only pinch it from opposite sides. To make the video useful, we need to find something both bodies can do.
 
 <figure class="compare">
-  <div><b>人手的做法</b>手指环抱瓶身，转动手腕。</div>
-  <div><b>夹爪的做法</b>两侧夹住瓶身，转动机械臂末端。</div>
-  <div><b>可以共用的线索</b>瓶口先移到杯口上方，再逐渐向下倾斜。</div>
-  <figcaption>图 02　换一双手，瓶口和杯口的相对位置仍然有用。</figcaption>
+  <div><b>Human hand</b>Wrap your fingers around the bottle and turn your wrist.</div>
+  <div><b>Robot gripper</b>Grip the bottle from both sides and rotate the end of the arm.</div>
+  <div><b>What carries over</b>Move the mouth of the bottle over the cup before gradually tilting it down.</div>
+  <figcaption>Fig. 02 · Even with a different hand, the position of the bottle opening relative to the cup still matters.</figcaption>
 </figure>
 
-这给人类视频提供了一种用法。2026 年的 EgoScale 研究先用超过两万小时、带有动作标注的第一视角人类视频训练模型，再用相互对应的人和机器人数据，帮助模型把人的经验用到机械手上。研究团队在实机任务中观察到了改善。这里有两个容易忽略的条件：视频经过动作标注，训练也包含了从人到机器的转换步骤。[^ego]
+In the 2026 EgoScale study, researchers first trained a model on more than 20,000 hours of first-person human video labeled with actions. They then used corresponding human and robot examples to help transfer what the model learned to a robotic hand. Performance improved on real robots. Two details are easy to miss: the videos came with action labels, and training included a step specifically designed to bridge the gap between human and robot motion.[^ego]
 
-因此，看到“用了多少小时视频”时，可以接着问：画面之外还记录了什么？训练时又怎样让机器人用得上这些信息？
+So when you see a figure in hours of video, ask two more questions. What did the researchers record besides the images? And how did they teach the robot to use that information?
 
-## 经验从哪里来？
+## Where does experience come from?
 {: #collection }
 
-如果你负责教这台机械臂倒水，可以从四个入口收集经验。它们可以搭配使用，区别在于谁来做、在哪里做，以及能留下哪些记录。
+If you were teaching the arm to pour water, you could collect examples in four different ways. You can mix and match them. What changes is who performs the action, where it happens, and what you can record.
 
 {% include methods.html %}
 
-### 人操控真实的机器人
+### Guide a real robot
 {: #teleoperation }
 
-操作者用手柄或另一套控制设备带着机械臂完成动作，这叫**遥操作**。优点是示范时用的就是机器人自己的身体。它的手腕能转多远、夹爪会不会撞上杯沿，操作时就能发现。代价也很具体：每次练习之后，要有人摆好桌子、检查设备，必要时还得擦干洒出来的水。换一间厨房，这些准备工作又要做一遍。[^droid]
+A person steers the arm with a controller or a second set of controls. This is **teleoperation**. Because the robot itself performs the demonstration, you find out right away how far its wrist can turn and whether its gripper will hit the rim. Someone also has to reset the table, check the equipment, and mop up spills between attempts. Move to a new kitchen and the setup starts all over again.[^droid]
 
-### 人拿着工具做示范
+### Take a handheld tool into the kitchen
 {: #handheld }
 
-也可以把便携的采集工具带进厨房。比如 UMI 是一套装有摄像头的手持夹爪，人握着它直接夹起物体，研究人员再从记录中还原夹爪的运动和开合。这样不用把整台机械臂搬到每个现场。至于采回来的动作，仍得检查机器人能否够到、能否以相应的速度完成。[^umi]
+The Universal Manipulation Interface (UMI) is a handheld gripper with a camera. A person uses it to pick up objects. Researchers can then reconstruct how the gripper moved, opened, and closed. They don’t have to carry an entire robotic arm to every location. They still have to check whether the robot can reach the same places and move at the right speed.[^umi]
 
-### 在虚拟场景里生成新练习
+### Generate new practice runs in simulation
 {: #simulation }
 
-如果把瓶子向左挪十厘米，伸手的位置也应该向左移；但杯子没动，对准杯口的动作就不能跟着平移。可以把示范拆成几段，分别参照瓶子和杯子的位置调整，再放进模拟环境里试一遍。
+Move the bottle ten centimeters to the left. The robot should reach ten centimeters farther left, but the cup hasn’t moved. Shifting the entire motion would make the robot miss the cup. Instead, we can break a demonstration into parts, adjust each part relative to the bottle or the cup, and try the result in a simulated kitchen.
 
-MimicGen 团队用类似思路，从不到 200 次人工示范出发，在模拟器和现实环境中合计生成了超过 5 万次示范，涉及 18 项任务。这些数字展示了少量示范能衍生出多少新练习。至于虚拟瓶子和真实瓶子受力后会不会同样变形，还得另外检验。[^mimic]
+Using a similar approach, the MimicGen team turned fewer than 200 human demonstrations into more than 50,000 examples across 18 tasks in simulators and the real world. That shows how much practice a small set of demonstrations can generate. Whether a virtual bottle buckles under pressure the way a real one does is a separate question.[^mimic]
 
-### 让机器人尝试，必要时由人接手
+### Let the robot try, then step in
 {: #corrections }
 
-示范者可能从来没把瓶口移到杯子外面，机器人自己做时却会。如果这时有人接手，把瓶口往回挪一点，这段记录就能展示一次正常示范里很少出现的动作：**出错之后怎么补救**。
+A skilled demonstrator might never miss the cup. A robot practicing on its own might. If a person takes over just then and nudges the bottle back into place, the recording captures something a flawless demonstration rarely shows: **how to recover from a mistake**.
 
-Physical Intelligence 在 2025 年公布的 RECAP 研究中，把人工示范、机器人自己执行的记录和专家中途接管的片段一起用于训练，并在叠衣、组装纸盒和制作咖啡等任务中进行了验证。[^recap]
+In its 2025 RECAP study, Physical Intelligence trained robots on a mix of human demonstrations, the robots’ own attempts, and moments when experts took over. The team tested the approach on tasks including folding laundry, assembling boxes, and preparing coffee.[^recap]
 
-## 行业积累了多少数据？
+## How much data is there?
 {: #scale }
 
-只看条数，2023 年的 Open X-Embodiment 和 2025 年的 AgiBot World 都过了百万。但前者汇集了不同实验室已有的记录，后者则建立了一套标准化的采集和人工核验流程。相同的数量级，背后是两种组织数据的办法。[^openx][^agibot]
+Open X-Embodiment in 2023 and AgiBot World in 2025 both passed the million mark. One brought together existing recordings from different labs. The other built a standardized process for collecting examples and having people check them. Similar numbers reflect very different ways of organizing the work.[^openx][^agibot]
 
-把这两项工作与另外两个公开项目放在一起看，就能看到研究者还在关心什么。
+Put those projects alongside two other public releases and you can see the different questions their teams were asking.
 
 <figure class="timeline">
   <ol>
-    <li><time>2023</time><b>Open X-Embodiment</b>能否共享不同身体的经验？33 个实验室汇集了 22 种机器人形态的操作数据，合计超过 100 万个回合。<a href="#fn:openx">来源</a></li>
-    <li><time>2024</time><b>DROID</b>能否多去一些真实场景？50 名采集者花了 12 个月，在 564 个场景中录下约 7.6 万条示范轨迹，共 350 小时。<a href="#fn:droid">来源</a></li>
-    <li><time>2025</time><b>AgiBot World</b>一套采集体系能覆盖多少工作？项目论文报告了 5 类应用场景、217 项任务和超过 100 万条操作轨迹。<a href="#fn:agibot">来源</a></li>
-    <li><time>2026</time><b>AgiBot World 2026</b>能否定位到出错的那一刻？数据格式支持分步指令，以及错误、成功和人工干预等关键帧标注。<a href="#fn:agibot26">来源</a></li>
+    <li><time>2023</time><b>Open X-Embodiment</b>Can robots with different bodies share experience? Researchers at 33 labs pooled more than a million episodes from 22 types of robots. <a href="#fn:openx">Source</a></li>
+    <li><time>2024</time><b>DROID</b>How many real settings can we reach? Over 12 months, 50 people recorded about 76,000 demonstrations in 564 scenes, totaling 350 hours. <a href="#fn:droid">Source</a></li>
+    <li><time>2025</time><b>AgiBot World</b>How many kinds of work can one collection process cover? The paper reports more than a million trajectories across 217 tasks in five types of settings. <a href="#fn:agibot">Source</a></li>
+    <li><time>2026</time><b>AgiBot World 2026</b>Can we pinpoint a mistake? The format supports step-by-step instructions and labels for key frames showing errors, successes, and human intervention. <a href="#fn:agibot26">Source</a></li>
   </ol>
-  <figcaption>图 04　按论文或项目说明的公开年份排列。各项目的统计范围不同，不能连成一条增长曲线。</figcaption>
+  <figcaption>Fig. 04 · Years refer to published papers or project descriptions. These projects count different things, so their figures don’t form a growth curve.</figcaption>
 </figure>
 
-数据采集也有了专门的场地。国家数据局 2025 年 10 月发布的上海案例中，国家地方共建人形机器人创新中心建起了超过 5,000 平方米的训练场，引入超过 100 台机器人。按案例当时披露的口径，已累计形成超过 100 万条真机数据，存储量为 2.5 PB。[^nda]
+Some teams have built facilities specifically for collecting data. In an October 2025 case study published by China’s National Data Administration, a humanoid robotics center in Shanghai reported a training facility of more than 5,000 square meters with over 100 robots. By then it had collected more than a million real-robot records, taking up 2.5 petabytes of storage.[^nda]
 
-训练场为什么需要这么大？除了摆下机器，还要搭出工业制造、生活服务等不同场景。采集者在现场完成任务，其他人还要把不同品牌机器人记录的图像、关节位置和文字说明整理到一起，检查它们能不能对应上。[^nda]
+Why so much space? The center needs room for different settings, from manufacturing workstations to everyday service environments. While operators perform tasks, other team members bring together images, joint positions, and text from different brands of robots and check that the records line up.[^nda]
 
-### 一条记录到底有多长？
+### How long is one recording?
 {: #episodes }
 
-AgiBot World 2026 的数据说明给了一个很直观的例子：原本两段操作，一段包含一项任务，另一段包含四项。如果按每条指令切分，两段就成了五段。机器人没有多动一下，条数却变成了原来的两倍半。[^agibot26]
+The AgiBot World 2026 documentation gives a revealing example. Two recordings, called episodes, contain one task and four tasks respectively. Split them by instruction and you get five episodes. The count has grown by a factor of 2.5 without the robot moving another inch.[^agibot26]
 
 <figure class="split">
-  <b>按完整操作计数 · 2 段</b>
-  <div><span>操作一</span><span>操作二</span></div>
-  <b>按单条指令计数 · 5 段</b>
-  <div><span>指令 1</span><span>指令 2</span><span>指令 3</span><span>指令 4</span><span>指令 5</span></div>
-  <figcaption>图 05　同一批记录的两种切法。色块表示归属，宽度不代表实际时长。</figcaption>
+  <b>Count complete runs: 2 episodes</b>
+  <div><span>Run 1</span><span>Run 2</span></div>
+  <b>Count individual instructions: 5 episodes</b>
+  <div><span>Step 1</span><span>Step 2</span><span>Step 3</span><span>Step 4</span><span>Step 5</span></div>
+  <figcaption>Fig. 05 · Two ways to divide the same recordings. Color shows which run each step came from. Width does not represent time.</figcaption>
 </figure>
 
-同理，多装一台摄像头，存储量会增加，练习次数却没有变化。描述规模时，条数告诉我们怎样分段，小时数告诉我们录了多久，场景和物体的种类才开始回答机器人见过哪些变化。
+Adding a camera likewise increases storage without adding practice. Episode counts depend on how the recordings were split. Hours tell us how long the cameras ran. The range of settings and objects starts to tell us what kinds of variation the robot encountered.
 
-## 换个瓶子，还能做好吗？
+## What if we change the bottle?
 {: #experiment }
 
-现在假设我们只够做四百多次示范。你会选 4 种瓶子，每种反复练一百多次；还是找来 32 种，每种只练十几次？
+Suppose you can afford a little over 400 demonstrations. Would you use four types of bottles and practice more than a hundred times with each, or find 32 types and practice only a dozen or so times with each?
 
-答案取决于考试。假如考场上放的是从没见过的瓶子，我们关心的就是**泛化能力**：学到的办法，换个对象还能不能用？
+That depends on the test. If the robot will face bottles it has never seen, what matters is **generalization**. Will the approach it learned still work with a new object?
 
-一项研究真的做了这场考试。研究人员用前面介绍的 UMI 手持夹爪采集示范，在同一环境里分别用 4 种、8 种、16 种或 32 种瓶子训练机器人，再拿出 8 个训练时没见过的瓶子，每个试 5 次。下面从论文的原始表格里挑出示范总量相近的四组，比较它们在这 40 次测试中的平均表现。[^scale]
+One research team ran just such a test. They collected demonstrations with the UMI gripper we met earlier. Keeping the environment fixed, they trained separate models with 4, 8, 16, or 32 types of bottles. They then tested each trained model five times on each of eight unfamiliar bottles. We selected four rows of results with similar total numbers of demonstrations. The chart shows the average score over each set of 40 trials.[^scale]
 
 {% include scores.html %}
 
-从 4 种换到 8 种，平均分还略低了一点。到 16 种和 32 种时，得分才明显高于前两组。在这组实验里，**总练习量相近时，把练习分给更多种瓶子，有助于机器人应对陌生瓶子**。这组结果没有告诉我们每多一种瓶子能提高几分，也没有给出适用于所有任务的最佳数量。
+The average actually dipped a little from four types to eight. The scores for 16 and 32 types were considerably higher than either of the first two. **In this experiment, spreading roughly the same amount of practice across more types of bottles helped the robot handle unfamiliar ones.** The results don’t tell us how many points each extra type is worth, or give us an ideal number for every task.
 
-还有一个比 8.25 分更值得留心的细节，藏在论文附录里。
+A detail tucked away in the appendix matters more than the score of 8.25.
 
-> 测试时，研究人员把瓶盖拧紧了。一滴水也没有倒出来。[^scale]
+> During testing, the researchers screwed the cap on tight. Not a drop of water came out.[^scale]
 
-这场考试分三步：能否稳稳拿起瓶子，倾斜时瓶口能否对准杯子，最后能否把瓶子放回指定的红色杯垫。每步最高 3 分。这样评分，即使机器人最后放歪了瓶子，也能看出它前两步有没有学会。
+The test had three parts. Could the robot pick up the bottle securely? Could it line up the opening with the cup as it tilted the bottle? Could it put the bottle back on a designated red coaster? Each step was worth up to three points. Even if the robot missed the coaster, the score could show how well it had learned the first two steps.
 
-所以 8.25 分是动作评分，不能读成倒水成功率。至于开头那句“倒半杯水”，还需要新的测试：打开瓶盖，测量杯中实际有多少水，再看看桌面上洒了多少。
+So 8.25 is a score for movement, not a pouring success rate. To answer our original question, we’d need a different test. Take the cap off, measure how much water ends up in the cup, and see how much lands on the table.
 
-## 下一次，该练什么？
+## What should we practice next?
 {: #next }
 
-假设打开瓶盖后，机器人第一次就把水洒了。回放录像，发现它抓的是软塑料瓶，刚一用力，水就从瓶口挤了出来。即便再收集一万次硬瓶示范，也可能很少遇到这种情况。
+Imagine the robot spills water on its very first try with the cap off. Replay the video and you see the problem. The bottle is soft plastic. The moment the gripper squeezes, water shoots out. Another ten thousand demonstrations with rigid bottles might rarely show that happening.
 
-这时可以换个顺序：先找出失败发生在哪一步，再决定下一批要收集什么。
+This time, start by finding the step that went wrong. Then decide what to record next.
 
 <figure class="loop">
-  <ol><li><b>发现问题</b>软瓶受压喷水</li><li><b>补充示范</b>换瓶身，调握力</li><li><b>重新训练</b>学习调整动作</li><li><b>留出新瓶复测</b>测水量，查洒漏</li></ol>
-  <figcaption>图 07　一次改进方案示意。若仍然失败，就从新的失败记录开始下一轮。</figcaption>
+  <ol><li><b>Find the problem</b>The bottle squirts.</li><li><b>Add examples</b>Vary the bottle and grip.</li><li><b>Retrain</b>Learn to adjust grip.</li><li><b>Test new bottles</b>Measure water and spills.</li></ol>
+  <figcaption>Fig. 07 · One possible improvement cycle. If the robot still struggles, start the next round with the new failures.</figcaption>
 </figure>
 
-这也是看待具身数据发展的一种办法。人类视频能带来更多生活场景，仿真能让同一动作在许多条件下重试，真机记录能暴露接触时的意外，人工接管则可能留下补救的办法。哪种经验更值得采，取决于机器人究竟卡在了哪里。
+That’s one way to make sense of the different directions robotics data is taking. Human video can bring more everyday settings into training. Simulation lets us repeat a motion under different conditions. Real robots reveal surprises at the moment of contact. Human takeovers can show how to recover. Which experience is worth collecting next depends on where the robot gets stuck.
 
-以后再看到一台机器人端起水瓶，不妨看看演示之外的三件事：**训练时见过这只瓶子吗？换了厨房试过几次？最后量过杯里的水吗？**
+The next time you see a robot pick up a bottle, look beyond the demonstration. **Had it seen that bottle in training? How many times did it try in a different kitchen? Did anyone measure the water in the cup?**
 
-毕竟，你要的是半杯水。
+After all, you asked for half a cup.
 
-## 参考资料
+## References
 {: #sources }
 
-资料核对至 2026 年 12 月 23 日。项目规模采用各自发布时的口径。封面及过程图为原创示意，实验图按原论文数据重绘。
+Sources checked through December 23, 2026. Figures reflect each project’s reporting at the time of publication. The cover and diagrams are original illustrations. The experimental chart uses the paper’s published scores.
 
 {% include citations.md %}

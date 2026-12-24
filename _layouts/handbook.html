@@ -1,95 +1,38 @@
 <!doctype html>
-<html lang="{{ page.lang }}">
-{% assign ui = site.data.i18n[page.lang] %}
-{% if page.layout == 'landing' %}
-  {% assign english = '/en/' %}
-  {% assign chinese = '/zh/' %}
-{% else %}
-  {% assign chinese = page.url | remove_first: ui.prefix %}
-  {% assign english = chinese | prepend: '/en' %}
-{% endif %}
+<html lang="{{ site.lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ ui.title }}</title>
-  <meta name="description" content="{{ page.description | default: ui.intro | strip_html | escape }}">
-  <link rel="canonical" href="{% if page.url == '/' %}{{ english | absolute_url }}{% else %}{{ page.url | absolute_url }}{% endif %}">
-  <link rel="alternate" hreflang="en" href="{{ english | absolute_url }}">
-  <link rel="alternate" hreflang="zh-CN" href="{{ chinese | absolute_url }}">
-  <link rel="alternate" hreflang="x-default" href="{{ english | absolute_url }}">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | strip_html | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
   <link rel="icon" href="{{ '/assets/images/mark.svg' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/essay.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {% if page.url == '/' %}
   <script>
-    // Old root bookmarks point to the original Chinese article, not the home page.
+    // Old root bookmarks point to the first article, not the home page.
     function legacyBookmark() {
       if (/^#(pouring|trajectory|video|collection|scale|experiment|next|sources|fn(?:ref)?:[\w:-]+)$/.test(location.hash)) {
         location.replace('{{ "/chapters/overview/" | relative_url }}' + location.hash);
-        return true;
       }
     }
     addEventListener('hashchange', legacyBookmark);
-    if (!legacyBookmark()) {
-      try {
-        if (localStorage.getItem('robotics-handbook.lang') === 'zh-CN') {
-          location.replace('{{ chinese | relative_url }}' + location.search + location.hash);
-        }
-      } catch { /* Storage is optional. */ }
-    }
+    legacyBookmark();
   </script>
   {% endif %}
 </head>
 <body id="top">
   <header><div class="wrap topbar">
-    <a class="brand" href="{{ ui.home | relative_url }}"><img src="{{ '/assets/images/mark.svg' | relative_url }}" width="31" height="31" alt="">{{ ui.title }}</a>
-    <a href="{{ ui.home | relative_url }}#chapters">{{ ui.chapters }}</a>
-    <a href="{{ ui.prefix | append: '/glossary/' | relative_url }}"{% if chinese == '/glossary/' %} aria-current="page"{% endif %}>{{ ui.glossary }}</a>
-    <a href="{{ ui.prefix | append: '/references/' | relative_url }}"{% if chinese == '/references/' %} aria-current="page"{% endif %}>{{ ui.references }}</a>
+    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/mark.svg' | relative_url }}" width="31" height="31" alt="">{{ site.title }}</a>
+    <a href="{{ '/' | relative_url }}#chapters">Chapters</a>
+    <a href="{{ '/glossary/' | relative_url }}"{% if page.url == '/glossary/' %} aria-current="page"{% endif %}>Glossary</a>
+    <a href="{{ '/references/' | relative_url }}"{% if page.url == '/references/' %} aria-current="page"{% endif %}>References</a>
     <a class="repo" href="{{ site.repo_url }}">GitHub <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M3 3h8v8" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>
-    <details class="languages">
-      <summary aria-label="{{ ui.language }}: {{ ui.language_name }}">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/>
-        </svg>
-        {{ ui.language_name }}
-        <svg class="chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
-        </svg>
-      </summary>
-      <div class="language-options">
-        <a href="{{ english | relative_url }}" lang="en" hreflang="en"{% if page.lang == 'en' %} aria-current="true"{% endif %}>{{ site.data.i18n.en.language_name }}</a>
-        <a href="{{ chinese | relative_url }}" lang="zh-CN" hreflang="zh-CN"{% if page.lang == 'zh-CN' %} aria-current="true"{% endif %}>{{ site.data.i18n['zh-CN'].language_name }}</a>
-      </div>
-    </details>
   </div></header>
   <main class="wrap">{{ content }}</main>
   <footer class="wrap">
-    <a href="{{ ui.home | relative_url }}#chapters">{{ ui.title }} / {{ ui.chapters }}</a>
-    <a href="#top">{{ ui.top }} ↑</a>
+    <a href="{{ '/' | relative_url }}#chapters">{{ site.title }} / Chapters</a>
+    <a href="#top">Back to top ↑</a>
   </footer>
-  <script>
-    const picker = document.querySelector('.languages');
-    const languages = picker.querySelectorAll('a');
-    function closeOutside(event) {
-      if (!picker.contains(event.target)) picker.open = false;
-    }
-    document.addEventListener('click', closeOutside);
-    document.addEventListener('focusin', closeOutside);
-    picker.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && picker.open) {
-        picker.open = false;
-        picker.querySelector('summary').focus();
-      }
-    });
-    function syncLinks() {
-      languages.forEach(link => { link.hash = location.hash; });
-    }
-    syncLinks();
-    addEventListener('hashchange', syncLinks);
-    languages.forEach(link => link.addEventListener('click', () => {
-      picker.open = false;
-      try { localStorage.setItem('robotics-handbook.lang', link.lang); } catch { /* Private browsing */ }
-    }));
-  </script>
 </body>
 </html>

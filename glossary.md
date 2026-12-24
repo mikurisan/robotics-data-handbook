@@ -1,49 +1,48 @@
 ---
 layout: guide
-lang: zh-CN
 permalink: /glossary/
-title: 术语表
-description: 从桌上的一只水瓶说起。先看机器人记录了什么，再看它怎样练习、怎样接受测试。
+title: Glossary
+description: Follow a bottle from the tabletop to a robot’s gripper. What can the robot record, how does it learn, and how do we test it?
 ---
 
-## 记录一次动作
+## Recording an action
 {: #recording }
 
-**具身数据（Embodied data）**\
-记录一个身体怎样感知环境、采取行动，以及行动带来什么变化的数据。比如机械臂抓水瓶时拍下的画面、夹爪开合的记录和瓶子是否被提起的结果。
+**Embodied data**\
+Records of how a person or robot senses the world, acts on it, and experiences what happens next. For a robot picking up a bottle, that might include camera images, the opening and closing of the gripper, and whether the bottle left the table.
 
-**观测（Observation）**\
-机器人在某一刻能获取的信息。手腕相机拍到的瓶子位置、传感器测到的夹爪间距，都可以是观测的一部分。
+**Observation**\
+Information available to the robot at a given moment. A wrist camera might show where the bottle is, while a sensor measures the gap between the gripper’s fingers.
 
-**动作（Action）**\
-机器人在某一刻要执行的操作。比如让夹爪合拢。发出这条指令，不代表瓶子一定被夹住了。
+**Action**\
+An instruction for the robot to carry out at a particular moment, such as closing its gripper. Sending the command doesn’t guarantee a firm grasp.
 
-**轨迹（Trajectory）**\
-按时间顺序串起的一系列观测和动作。把接近、夹住、提起水瓶这几步的记录连起来，就能看出瓶子在哪一步滑落了。
+**Trajectory**\
+A sequence of observations and actions in time order. A record of the approach, grasp, and lift can reveal exactly when the bottle slipped.
 
-[看图：怎样读懂一条操作轨迹 →]({{ '/chapters/overview/' | relative_url }}#trajectory)
+[See how to read a trajectory →]({{ '/chapters/overview/' | relative_url }}#trajectory)
 
-## 积累经验
+## Learning from experience
 {: #learning }
 
-**遥操作（Teleoperation）**\
-人通过控制设备操纵机器人。例如，人移动手柄，机械臂跟着伸向水瓶。示范时真正接触水瓶的是机器人。
+**Teleoperation**\
+A person guides a robot using a control device. A human moves a controller to reach for the bottle, but the robot is the one that touches it.
 
-**模仿学习（Imitation learning）**\
-从示范里学习在什么情况下采取什么动作。比如，观察许多次抓取后，机器人学着在瓶身进入两指之间时合拢夹爪。
+**Imitation learning**\
+Learning what to do in a given situation from demonstrations. After seeing many examples, a robot might learn to close its gripper when the bottle is between its fingers.
 
-**仿真（Simulation）**\
-在计算机里模拟机器人和周围环境的相互作用。可以不搬动真实桌子就换一百种摆法，但模拟出的摩擦力未必和真实桌面一样。
+**Simulation**\
+A computer model of how the robot and its surroundings interact. You can try a hundred layouts without moving a real table, though the simulated surface may be more slippery than the real one.
 
-[看图：获取操作经验的四种办法 →]({{ '/chapters/overview/' | relative_url }}#collection)
+[Explore four ways to collect experience →]({{ '/chapters/overview/' | relative_url }}#collection)
 
-## 检验学到的本领
+## Testing a skill
 {: #testing }
 
-**泛化（Generalization）**\
-把学到的本领用在训练时没遇到的情形中。换一只新瓶子和换一间新厨房，考的是两种不同的变化。
+**Generalization**\
+Applying a skill in a situation the robot didn’t encounter in training. A new bottle and a new kitchen test different kinds of generalization.
 
-**成功率（Success rate）**\
-在一组尝试中，达到事先约定标准的次数占全部尝试的比例。假设试了十次，八次倒进杯里，其中六次恰好倒到半杯。那么按“倒进杯里”算是 80%，按“倒到半杯”算就只有 60%。
+**Success rate**\
+The fraction of trials that meet a rule set in advance. Suppose the robot pours water into the cup on eight of ten tries, but fills it exactly halfway on only six. Its success rate is 80% for getting water into the cup and 60% for filling it halfway.
 
-[看实验：动作评分为什么不等于成功率 →]({{ '/chapters/overview/' | relative_url }}#experiment)
+[See why a score isn’t a success rate →]({{ '/chapters/overview/' | relative_url }}#experiment)

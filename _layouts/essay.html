@@ -1,20 +1,19 @@
 ---
 layout: handbook
 ---
-{% assign ui = site.data.i18n[page.lang] %}
     <div class="cover">
       <div>
-        <div class="kicker">{{ ui.chapter }}{{ page.chapter }}{{ ui.chapter_end }}<span></span>{{ page.topic }}</div>
+        <div class="kicker">Chapter {{ page.chapter }}<span></span>{{ page.topic }}</div>
         <h1>{{ page.headline }}</h1>
         <p>{{ page.description }}</p>
-        <div class="meta"><time datetime="{{ page.updated }}">{{ page.updated | date: ui.date }}</time> · {{ page.minutes }}{{ ui.minutes }}</div>
+        <div class="meta"><time datetime="{{ page.updated }}">{{ page.updated | date: '%B %-d, %Y' }}</time> · {{ page.minutes }} min read</div>
       </div>
       <img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt }}" width="620" height="410">
     </div>
     <div class="reading">
-      <nav aria-label="{{ ui.contents }}">
+      <nav aria-label="In this chapter">
         <details open>
-          <summary>{{ ui.contents }}</summary>
+          <summary>In this chapter</summary>
           <ol>
             {% assign sections = content | split: '<h2 id="' %}
             {% for section in sections offset:1 %}

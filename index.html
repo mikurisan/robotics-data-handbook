@@ -1,5 +1,49 @@
 ---
-layout: landing
-lang: en
-permalink: /
+layout: handbook
 ---
+{% assign essays = site.pages | where: 'layout', 'essay' | sort: 'chapter' %}
+{% assign first = essays | first %}
+<section class="intro">
+  <div>
+    <div class="kicker">A BEGINNER’S GUIDE</div>
+    <h1>{{ site.title }}</h1>
+    <p>How do robots turn practice into skill? Explore where robotics data comes from, what it teaches a robot, and what it leaves out.</p>
+    <a class="start" href="{{ first.url | relative_url }}">Read Chapter 1 <span aria-hidden="true">→</span></a>
+  </div>
+  <img src="{{ '/assets/images/handbook.svg' | relative_url }}" width="530" height="340" alt="A robotic gripper lifts an orange block above an open book.">
+</section>
+<div class="shelves">
+  <section id="chapters">
+    <h2>Chapters</h2>
+    {% for essay in essays %}
+    <a class="published" href="{{ essay.url | relative_url }}">
+      <img src="{{ essay.cover | relative_url }}" alt="">
+      <div>
+        <small>Chapter {{ essay.chapter }} · {{ essay.minutes }} min read</small>
+        <h3>{{ essay.headline | strip_html }}</h3>
+        <p>{{ essay.topic }}</p>
+      </div>
+      <span aria-hidden="true">→</span>
+    </a>
+    {% endfor %}
+    <div class="upcoming">
+      <h3>Topics in the works</h3>
+      <ul>
+        <li>How do we match camera frames to actions?</li>
+        <li>Teleoperation — how do people guide robots through a task?</li>
+        <li>From hands to grippers — how does a demonstration become data?</li>
+      </ul>
+    </div>
+  </section>
+  <section class="tools">
+    <h2>Reading tools</h2>
+    <a href="{{ '/glossary/' | relative_url }}">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 12Q14 7 4 9v22q10-2 16 3 6-5 16-3V9q-10-2-16 3v22M9 15l6 1m-6 5 6 1m10-6 6-1m-6 7 6-1"/></svg>
+      <div><h3>Glossary</h3><p>Key terms, with everyday examples</p></div><span aria-hidden="true">→</span>
+    </a>
+    <a href="{{ '/references/' | relative_url }}">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 6h22v13M6 6v29h14M12 13h10m-10 6h5m14 11 6 6"/><circle cx="26" cy="25" r="7"/></svg>
+      <div><h3>References</h3><p>Papers and datasets by topic</p></div><span aria-hidden="true">→</span>
+    </a>
+  </section>
+</div>

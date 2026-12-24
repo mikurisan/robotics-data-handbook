@@ -1,7 +1,21 @@
 ---
-layout: library
-lang: zh-CN
+layout: guide
 permalink: /references/
-title: 资料索引
-description: 按主题整理的原始资料。点击标题可阅读论文、项目说明或案例原文。
+title: References
+description: Original sources grouped by topic. Follow a title to read the paper, project notes, or case study.
+groups:
+  datasets: Datasets and collection sites
+  training: Demonstrations and training
+  testing: Experiments and evaluation
 ---
+{% for group in page.groups %}
+<h2 id="{{ group[0] }}">{{ group[1] }}</h2>
+<ul>
+  {% for item in site.data.sources %}
+    {% assign source = item[1] %}
+    {% if source.group == group[0] %}
+      <li id="{{ item[0] }}">{{ source.citation | markdownify }}</li>
+    {% endif %}
+  {% endfor %}
+</ul>
+{% endfor %}

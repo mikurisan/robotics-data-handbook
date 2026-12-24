@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Page moved · {{ site.title }}</title>
+  <link rel="canonical" href="{{ page.target | absolute_url }}">
+  <script>location.replace('{{ page.target | relative_url }}' + location.search + location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ page.target | relative_url }}"></noscript>
+</head>
+<body><a href="{{ page.target | relative_url }}">Continue to {{ site.title }}</a></body>
+</html>

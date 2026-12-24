@@ -1,4 +1,3 @@
-{% assign chart = site.data.i18n[page.lang].methods %}
 <figure class="methods">
   <div>
     <svg viewBox="0 0 110 74" aria-hidden="true">
@@ -7,7 +6,7 @@
       <circle cx="82" cy="28" r="9"/><circle cx="70" cy="56" r="9"/>
       <path fill="#fff" d="M8 59l5-12h26l5 12q2 8-5 6l-8-7H21l-8 7q-7 2-5-6Z"/><path d="M17 53h3m12 0h3"/>
     </svg>
-    <b>{{ chart.labels[0] }}</b>{{ chart.notes[0] }}
+    <b>Teleoperation</b>Guide a real robot
   </div>
   <div>
     <svg viewBox="0 0 110 74" aria-hidden="true">
@@ -15,7 +14,7 @@
       <path d="M12 30h18l7 14 26-2 1-25H43l-6 9M39 26h17l-2 9H36m-24 9 11 6 7 13"/>
       <rect x="43" y="9" width="19" height="14" rx="3"/><path d="M65 21 96 9v8l-31 9m0 8 31 9v8L65 40"/>
     </svg>
-    <b>{{ chart.labels[1] }}</b>{{ chart.notes[1] }}
+    <b>Handheld tools</b>Record human motion
   </div>
   <div>
     <svg viewBox="0 0 110 74" aria-hidden="true">
@@ -24,14 +23,14 @@
       <path d="m40 15 15-7 15 7v19l-15 7-15-7Z" fill="#fff"/>
       <path d="m40 15 15 7 15-7m-15 7v19"/>
     </svg>
-    <b>{{ chart.labels[2] }}</b>{{ chart.notes[2] }}
+    <b>Simulation</b>Vary the scene
   </div>
   <div>
     <svg viewBox="0 0 110 74" aria-hidden="true">
       <path d="M29 27a28 28 0 0 1 53 2l-10-5m10 5 5-11M82 46a28 28 0 0 1-53-2l10 5m-10-5-5 11"/>
       <circle cx="55" cy="36" r="16"/><path d="m47 36 6 6 10-12" stroke="white"/>
     </svg>
-    <b>{{ chart.labels[3] }}</b>{{ chart.notes[3] }}
+    <b>Robot practice</b>Capture corrections
   </div>
-  <figcaption>{{ chart.caption }}</figcaption>
+  <figcaption>Fig. 03 · Four ways to gather experience. A single project can combine several of them.</figcaption>
 </figure>

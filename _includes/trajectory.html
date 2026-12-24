@@ -1,10 +1,9 @@
-{% assign chart = site.data.i18n[page.lang].track %}
 <figure class="track">
   <table>
-    <thead><tr>{% for label in chart.headings %}<th>{{ label }}</th>{% endfor %}</tr></thead>
+    <thead><tr><th>Time →</th><th>Approach</th><th>Grasp</th><th>Lift</th></tr></thead>
     <tbody>
       <tr>
-        <th scope="row">{{ chart.view }}</th>
+        <th scope="row">View</th>
         {% for stage in (1..3) %}
         <td>
           <svg viewBox="0 0 128 112" aria-hidden="true" fill="none" stroke="#18365d" stroke-width="2.5" stroke-linejoin="round">
@@ -25,10 +24,10 @@
         </td>
         {% endfor %}
       </tr>
-      {% for row in chart.rows %}
-      <tr><th scope="row">{{ row.first }}</th>{% for label in row offset:1 %}<td>{{ label }}</td>{% endfor %}</tr>
-      {% endfor %}
+      <tr><th scope="row">Gripper</th><td>Open</td><td>Closed</td><td>Closed</td></tr>
+      <tr><th scope="row">Command</th><td>Close</td><td>Lift</td><td>Hold</td></tr>
+      <tr><th scope="row">Bottle</th><td>On table</td><td>On table</td><td>Off table</td></tr>
     </tbody>
   </table>
-  <figcaption>{{ chart.caption }}</figcaption>
+  <figcaption>Fig. 01 · Three moments in one trajectory. The labels stand in for sensor readings and numerical commands.</figcaption>
 </figure>
