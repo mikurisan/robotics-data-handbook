@@ -1,0 +1,18 @@
+---
+layout: guide
+permalink: /references/
+title: 资料索引
+description: 按主题整理的原始资料。点击标题可阅读论文、项目说明或案例原文。
+---
+{% assign groups = '数据集与采集现场|示范与训练方法|实验与评估' | split: '|' %}
+{% for group in groups %}
+<h2>{{ group }}</h2>
+<ul>
+  {% for item in site.data.sources %}
+    {% assign source = item[1] %}
+    {% if source.group == group %}
+      <li>{{ source.citation | markdownify }}</li>
+    {% endif %}
+  {% endfor %}
+</ul>
+{% endfor %}

@@ -128,3 +128,64 @@ footer.wrap {border-top:1px solid var(--line);padding:28px 0 46px;justify-conten
   .topbar {gap:10px}.brand {font-size:16px}.repo svg {display:none}
   .loop ol {font-size:13px}
 }
+
+/* Handbook cover, chapter list and reading tools */
+.topbar [aria-current] {color:var(--blue)}
+.intro, .shelves {display:grid;gap:6%}
+.intro {grid-template-columns:1fr 46%;align-items:center;padding:46px 0;border-bottom:1px solid var(--line)}
+.intro .kicker {font-size:14px;letter-spacing:.15em}
+.intro h1 {font-size:clamp(48px,5.2vw,72px);margin:16px 0 20px}
+.intro p {font-size:clamp(16px,1.38vw,19px);line-height:1.9;color:#40516d;margin:0 0 26px;text-wrap:pretty}
+.intro img {width:100%;height:auto}
+.start {display:inline-flex;align-items:center;gap:22px;background:var(--blue);color:white;font-weight:600;padding:10px 20px;border-radius:6px}
+.start:hover {background:#123fac;text-decoration:none}
+.start span,.shelves a span {font:23px/1 system-ui}
+.shelves {grid-template-columns:58% 1fr;padding:42px 0 68px}
+.shelves h2 {font-size:24px;margin:0;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.shelves h3, .shelves p {margin:0}
+.shelves h3 {font-size:19px}
+.shelves p {color:var(--muted);margin-top:4px;font-size:15px}
+.shelves a {display:flex;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.shelves a span {margin-left:auto}
+.shelves a:hover {text-decoration:none}
+.shelves a:hover h3 {color:var(--blue);text-decoration:underline}
+.published img {width:27%;height:auto}
+.published small {display:block;font-size:14px;margin-bottom:6px;font-weight:550}
+.published h3 {font-size:22px}
+.tools svg {width:37px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.upcoming {padding:24px 0 0;color:var(--muted)}
+.upcoming h3 {font-size:15px;color:inherit}
+.upcoming ul {margin:10px 0 0;padding-left:1.2em;line-height:2}
+.upcoming li::marker {color:#8aa4cf}
+#chapters {scroll-margin-top:24px}
+.guide {max-width:740px;margin:46px auto 70px}
+.guide h1 {font-size:2.6em;margin:24px 0 12px}
+.guide h2 {font-size:1.45em;margin:1.8em 0 .85em;padding-top:1.25em;border-top:1px solid var(--line)}
+.guide ul {padding-left:1.2em}
+.guide strong {display:block}
+.guide strong + br {display:none}
+@media(max-width:900px) {
+  .intro {gap:2%;grid-template-columns:55% 43%}
+  .intro h1 {font-size:42px}
+  .shelves {grid-template-columns:55% 1fr;gap:5%}
+  .shelves a {gap:12px}.published h3 {font-size:18px}
+}
+@media(max-width:700px) {
+  .topbar {flex-wrap:wrap;gap:0 22px;height:auto;padding:14px 0 10px}
+  .topbar .brand {width:100%;margin-bottom:10px}
+  .topbar .repo {margin-left:auto}
+  .intro,.shelves {display:block;padding:28px 0}
+  .intro img {display:block;width:85%;max-width:350px;margin:26px auto 0}
+  .intro .kicker {font-size:12px}
+  .intro p {margin-bottom:18px}.intro p br {display:none}
+  .intro h1 {font-size:clamp(34px,12vw,52px);margin:12px 0}
+  .shelves h2 {font-size:21px;padding-bottom:12px}
+  .shelves h3 {font-size:17px}
+  .shelves p, .upcoming h3,.upcoming li {font-size:14px}
+  .tools {margin-top:30px}
+  .guide {margin:28px auto 44px}
+  .guide h1 {font-size:2em}
+}
+@media(max-width:370px) {
+  .topbar {gap:0 13px}.published img {display:none}
+}

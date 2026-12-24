@@ -1,0 +1,55 @@
+---
+layout: handbook
+---
+{% assign essays = site.pages | where: 'layout', 'essay' | sort: 'chapter' %}
+{% assign first = essays | first %}
+<script>
+  // The first article used to live at the site root. Keep old bookmarks working.
+  if (/^#(pouring|trajectory|video|collection|scale|experiment|next|sources|fn(?:ref)?:[\w:-]+)$/.test(location.hash)) {
+    location.replace('{{ first.url | relative_url }}' + location.hash);
+  }
+</script>
+<section class="intro">
+  <div>
+    <div class="kicker" lang="en">ROBOTICS DATA HANDBOOK</div>
+    <h1>{{ site.title }}</h1>
+    <p>机器人怎样把一次次练习变成动手的本领？<br>从日常动作出发，读懂具身数据的来源、用途与局限。</p>
+    <a class="start" href="{{ first.url | relative_url }}">从第一篇读起 <span aria-hidden="true">→</span></a>
+  </div>
+  <img src="{{ '/assets/images/handbook.svg' | relative_url }}" width="530" height="340" alt="机械夹爪在展开的手册上方夹起一块橙色积木">
+</section>
+<div class="shelves">
+  <section id="chapters">
+    <h2>手册目录</h2>
+    {% for essay in essays %}
+    <a class="published" href="{{ essay.url | relative_url }}">
+      <img src="{{ essay.cover | relative_url }}" alt="">
+      <div>
+        <small>第 {{ essay.chapter }} 篇　/　{{ essay.minutes }} 分钟</small>
+        <h3>{{ essay.headline | strip_html }}</h3>
+        <p>{{ essay.topic }}</p>
+      </div>
+      <span aria-hidden="true">→</span>
+    </a>
+    {% endfor %}
+    <div class="upcoming">
+      <h3>后续选题 · 规划中</h3>
+      <ul>
+        <li>一条操作轨迹里，画面和动作如何对齐？</li>
+        <li>遥操作：人怎样带着机器人练习？</li>
+        <li>从人手到夹爪，示范怎样变成数据？</li>
+      </ul>
+    </div>
+  </section>
+  <section class="tools">
+    <h2>查阅工具</h2>
+    <a href="{{ '/glossary/' | relative_url }}">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 12Q14 7 4 9v22q10-2 16 3 6-5 16-3V9q-10-2-16 3v22M9 15l6 1m-6 5 6 1m10-6 6-1m-6 7 6-1"/></svg>
+      <div><h3>术语表</h3><p>用日常例子理解专业名词</p></div><span aria-hidden="true">→</span>
+    </a>
+    <a href="{{ '/references/' | relative_url }}">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 6h22v13M6 6v29h14M12 13h10m-10 6h5m14 11 6 6"/><circle cx="26" cy="25" r="7"/></svg>
+      <div><h3>资料索引</h3><p>按主题查找论文和数据集</p></div><span aria-hidden="true">→</span>
+    </a>
+  </section>
+</div>

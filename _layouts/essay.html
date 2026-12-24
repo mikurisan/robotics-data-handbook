@@ -1,21 +1,6 @@
-<!doctype html>
-<html lang="{{ site.lang }}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.title }} · {{ site.title }}</title>
-  <meta name="description" content="{{ page.description }}">
-  <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <link rel="icon" href="{{ '/assets/images/mark.svg' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/essay.css' | relative_url }}">
-</head>
-<body id="top">
-  <header><div class="wrap topbar">
-    <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/images/mark.svg' | relative_url }}" width="31" height="31" alt="">{{ site.title }}</a>
-    <a href="#sources">参考资料</a>
-    <a class="repo" href="{{ site.repo_url }}">GitHub <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M3 3h8v8" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></a>
-  </div></header>
-  <main class="wrap">
+---
+layout: handbook
+---
     <div class="cover">
       <div>
         <div class="kicker">第 {{ page.chapter }} 篇<span></span>{{ page.topic }}</div>
@@ -40,8 +25,7 @@
       </nav>
       <article>{{ content }}</article>
     </div>
-  </main>
-  <footer class="wrap"><span>{{ site.title }}　/　第 {{ page.chapter }} 篇</span><a href="#top">返回顶部 ↑</a></footer>
+
   <script>
     const menu = document.querySelector('nav details');
     const small = matchMedia('(max-width: 900px)');
@@ -64,5 +48,3 @@
     highlight();
     addEventListener('scroll', highlight, {passive:true});
   </script>
-</body>
-</html>

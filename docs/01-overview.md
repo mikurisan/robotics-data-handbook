@@ -1,5 +1,6 @@
 ---
 layout: essay
+permalink: /chapters/overview/
 title: 机器人如何学会做事？——具身数据的发展现状
 headline: 机器人如何<br>学会做事？
 chapter: '01'
@@ -165,13 +166,13 @@ AgiBot World 2026 的数据说明给了一个很直观的例子：原本两段�
 
 资料核对至 2026 年 12 月 23 日。项目规模采用各自发布时的口径。封面及过程图为原创示意，实验图按原论文数据重绘。
 
-[^openx]: Google DeepMind（2023），[Scaling up learning across many different robot types](https://deepmind.google/blog/scaling-up-learning-across-many-different-robot-types/)。Open X-Embodiment 发布说明。
-[^ego]: Zheng 等（2026），[EgoScale](https://arxiv.org/abs/2602.16710)。第一视角人类数据与机械手训练，预印本。
-[^agibot26]: AgiBot World（2026），[官方数据集说明](https://huggingface.co/datasets/agibot-world/AgiBotWorld2026)。见 Features Schema、Optional Annotation Fields 和 Two Usage Modes。
-[^scale]: [Data Scaling Laws in Imitation Learning for Robotic Manipulation](https://arxiv.org/html/2410.18647v1)（2024，v1）。第 4.1 节说明采样与测试，附录 D.1 说明瓶盖和评分规则，附录 G.3 表 4 列出原始分数。
-[^droid]: Khazatsky 等（2024），[DROID](https://arxiv.org/abs/2403.12945)。分布式采集与场景覆盖。
-[^umi]: Chi 等（2024），[Universal Manipulation Interface](https://arxiv.org/abs/2402.10329)。手持夹爪与动作迁移。
-[^mimic]: Mandlekar 等（2023），[MimicGen](https://mimicgen.github.io/)。项目页含轨迹变换与生成示例。
-[^recap]: Physical Intelligence 等（2025），[π*₀.₆: a VLA That Learns From Experience](https://arxiv.org/abs/2511.14759)。RECAP 方法及真机评测。
-[^agibot]: AgiBot World Contributors 等（2025），[AgiBot World Colosseo](https://arxiv.org/abs/2503.06669)。项目规模见摘要。
-[^nda]: 国家数据局（2025 年 10 月 31 日），[高质量数据集典型案例：人形机器人具身操作数据集](https://www.nda.gov.cn/sjj/ywpd/szkjyjcss/1031/20251031193216150911981_pc.html)。数据由案例申报单位提供。
+[^openx]: {{ site.data.sources.openx.citation }}
+[^ego]: {{ site.data.sources.ego.citation }}
+[^agibot26]: {{ site.data.sources.agibot26.citation }}
+[^scale]: {{ site.data.sources.scale.citation }}
+[^droid]: {{ site.data.sources.droid.citation }}
+[^umi]: {{ site.data.sources.umi.citation }}
+[^mimic]: {{ site.data.sources.mimic.citation }}
+[^recap]: {{ site.data.sources.recap.citation }}
+[^agibot]: {{ site.data.sources.agibot.citation }}
+[^nda]: {{ site.data.sources.nda.citation }}

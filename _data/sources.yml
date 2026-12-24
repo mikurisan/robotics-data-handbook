@@ -1,0 +1,30 @@
+openx:
+  group: 数据集与采集现场
+  citation: "Google DeepMind（2023），[Scaling up learning across many different robot types](https://deepmind.google/blog/scaling-up-learning-across-many-different-robot-types/)。Open X-Embodiment 发布说明。"
+ego:
+  group: 示范与训练方法
+  citation: "Zheng 等（2026），[EgoScale](https://arxiv.org/abs/2602.16710)。第一视角人类数据与机械手训练，预印本。"
+agibot26:
+  group: 数据集与采集现场
+  citation: "AgiBot World（2026），[官方数据集说明](https://huggingface.co/datasets/agibot-world/AgiBotWorld2026)。见 Features Schema、Optional Annotation Fields 和 Two Usage Modes。"
+scale:
+  group: 实验与评估
+  citation: "[Data Scaling Laws in Imitation Learning for Robotic Manipulation](https://arxiv.org/html/2410.18647v1)（2024，v1）。第 4.1 节说明采样与测试，附录 D.1 说明瓶盖和评分规则，附录 G.3 表 4 列出原始分数。"
+droid:
+  group: 数据集与采集现场
+  citation: "Khazatsky 等（2024），[DROID](https://arxiv.org/abs/2403.12945)。分布式采集与场景覆盖。"
+umi:
+  group: 示范与训练方法
+  citation: "Chi 等（2024），[Universal Manipulation Interface](https://arxiv.org/abs/2402.10329)。手持夹爪与动作迁移。"
+mimic:
+  group: 示范与训练方法
+  citation: "Mandlekar 等（2023），[MimicGen](https://mimicgen.github.io/)。项目页含轨迹变换与生成示例。"
+recap:
+  group: 示范与训练方法
+  citation: "Physical Intelligence 等（2025），[π*₀.₆: a VLA That Learns From Experience](https://arxiv.org/abs/2511.14759)。RECAP 方法及真机评测。"
+agibot:
+  group: 数据集与采集现场
+  citation: "AgiBot World Contributors 等（2025），[AgiBot World Colosseo](https://arxiv.org/abs/2503.06669)。项目规模见摘要。"
+nda:
+  group: 数据集与采集现场
+  citation: "国家数据局（2025 年 10 月 31 日），[高质量数据集典型案例：人形机器人具身操作数据集](https://www.nda.gov.cn/sjj/ywpd/szkjyjcss/1031/20251031193216150911981_pc.html)。数据由案例申报单位提供。"
