@@ -1,0 +1,15 @@
+---
+layout: guide
+---
+{% assign ui = site.data.i18n[page.lang] %}
+{% for group in ui.groups %}
+<h2 id="{{ group[0] }}">{{ group[1] }}</h2>
+<ul>
+  {% for item in site.data.sources %}
+    {% assign source = item[1] %}
+    {% if source.group == group[0] %}
+      <li id="{{ item[0] }}">{{ source[page.lang] | replace: 'URL', source.url | markdownify }}</li>
+    {% endif %}
+  {% endfor %}
+</ul>
+{% endfor %}

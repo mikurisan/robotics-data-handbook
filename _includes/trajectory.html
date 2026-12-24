@@ -1,9 +1,10 @@
+{% assign chart = site.data.i18n[page.lang].track %}
 <figure class="track">
   <table>
-    <thead><tr><th>时间 →</th><th>靠近</th><th>握住</th><th>提起</th></tr></thead>
+    <thead><tr>{% for label in chart.headings %}<th>{{ label }}</th>{% endfor %}</tr></thead>
     <tbody>
       <tr>
-        <th scope="row">画面</th>
+        <th scope="row">{{ chart.view }}</th>
         {% for stage in (1..3) %}
         <td>
           <svg viewBox="0 0 128 112" aria-hidden="true" fill="none" stroke="#18365d" stroke-width="2.5" stroke-linejoin="round">
@@ -24,10 +25,10 @@
         </td>
         {% endfor %}
       </tr>
-      <tr><th scope="row">夹爪</th><td>张开</td><td>夹紧</td><td>夹紧</td></tr>
-      <tr><th scope="row">指令</th><td>合拢</td><td>向上抬</td><td>保持</td></tr>
-      <tr><th scope="row">瓶子</th><td>在桌上</td><td>在桌上</td><td>离开桌面</td></tr>
+      {% for row in chart.rows %}
+      <tr><th scope="row">{{ row.first }}</th>{% for label in row offset:1 %}<td>{{ label }}</td>{% endfor %}</tr>
+      {% endfor %}
     </tbody>
   </table>
-  <figcaption>图 01　同一条操作轨迹的三个时刻。图中用日常语言代替了传感器读数和控制数值。</figcaption>
+  <figcaption>{{ chart.caption }}</figcaption>
 </figure>

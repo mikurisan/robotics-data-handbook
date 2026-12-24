@@ -1,12 +1,13 @@
+{% assign chart = site.data.i18n[page.lang].scores %}
 <figure class="scores">
   <div>
-    <strong>用陌生瓶子测试，动作能得几分？</strong>
-    <p>训练用瓶数 / 每瓶示范采样比例<span>平均分 · 满分 9 分</span></p>
+    <strong>{{ chart.heading }}</strong>
+    <p>{{ chart.metric }}<span>{{ chart.average }}</span></p>
     {% assign results = '4,100,6.425|8,50,6.325|16,25,7.425|32,12.5,8.250' | split: '|' %}
     {% for result in results %}
       {% assign row = result | split: ',' %}
-      <div class="bar"><b>{{ row[0] }} 种</b><span>{{ row[1] }}%</span><i style="width:{{ row[2] | times: 100.0 | divided_by: 9 | round: 3 }}%"></i><strong>{{ row[2] }}</strong></div>
+      <div class="bar"><b>{{ row[0] }}{{ chart.unit }}</b><span>{{ row[1] }}%</span><i style="width:{{ row[2] | times: 100.0 | divided_by: 9 | round: 3 }}%"></i><strong>{{ row[2] }}</strong></div>
     {% endfor %}
   </div>
-  <figcaption>图 06　根据论文附录 G.3 表 4 选取四组原始分数。每种瓶子原采 120 次，剔除无效记录后按比例抽取，所以各组总量接近但不完全相同。每条色带的全长代表 9 分。<a href="#fn:scale">查看来源</a></figcaption>
+  <figcaption>{{ chart.caption }} <a href="#fn:scale">{{ chart.source }}</a></figcaption>
 </figure>

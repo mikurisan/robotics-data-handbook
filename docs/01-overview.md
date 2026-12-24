@@ -1,5 +1,6 @@
 ---
 layout: essay
+lang: zh-CN
 permalink: /chapters/overview/
 title: 机器人如何学会做事？——具身数据的发展现状
 headline: 机器人如何<br>学会做事？
@@ -68,20 +69,24 @@ cover_alt: 日常任务示意：一台机械臂夹住透明水瓶，转动手腕
 {% include methods.html %}
 
 ### 人操控真实的机器人
+{: #teleoperation }
 
 操作者用手柄或另一套控制设备带着机械臂完成动作，这叫**遥操作**。优点是示范时用的就是机器人自己的身体。它的手腕能转多远、夹爪会不会撞上杯沿，操作时就能发现。代价也很具体：每次练习之后，要有人摆好桌子、检查设备，必要时还得擦干洒出来的水。换一间厨房，这些准备工作又要做一遍。[^droid]
 
 ### 人拿着工具做示范
+{: #handheld }
 
 也可以把便携的采集工具带进厨房。比如 UMI 是一套装有摄像头的手持夹爪，人握着它直接夹起物体，研究人员再从记录中还原夹爪的运动和开合。这样不用把整台机械臂搬到每个现场。至于采回来的动作，仍得检查机器人能否够到、能否以相应的速度完成。[^umi]
 
 ### 在虚拟场景里生成新练习
+{: #simulation }
 
 如果把瓶子向左挪十厘米，伸手的位置也应该向左移；但杯子没动，对准杯口的动作就不能跟着平移。可以把示范拆成几段，分别参照瓶子和杯子的位置调整，再放进模拟环境里试一遍。
 
 MimicGen 团队用类似思路，从不到 200 次人工示范出发，在模拟器和现实环境中合计生成了超过 5 万次示范，涉及 18 项任务。这些数字展示了少量示范能衍生出多少新练习。至于虚拟瓶子和真实瓶子受力后会不会同样变形，还得另外检验。[^mimic]
 
 ### 让机器人尝试，必要时由人接手
+{: #corrections }
 
 示范者可能从来没把瓶口移到杯子外面，机器人自己做时却会。如果这时有人接手，把瓶口往回挪一点，这段记录就能展示一次正常示范里很少出现的动作：**出错之后怎么补救**。
 
@@ -109,6 +114,7 @@ Physical Intelligence 在 2025 年公布的 RECAP 研究中，把人工示范、
 训练场为什么需要这么大？除了摆下机器，还要搭出工业制造、生活服务等不同场景。采集者在现场完成任务，其他人还要把不同品牌机器人记录的图像、关节位置和文字说明整理到一起，检查它们能不能对应上。[^nda]
 
 ### 一条记录到底有多长？
+{: #episodes }
 
 AgiBot World 2026 的数据说明给了一个很直观的例子：原本两段操作，一段包含一项任务，另一段包含四项。如果按每条指令切分，两段就成了五段。机器人没有多动一下，条数却变成了原来的两倍半。[^agibot26]
 
@@ -166,13 +172,4 @@ AgiBot World 2026 的数据说明给了一个很直观的例子：原本两段�
 
 资料核对至 2026 年 12 月 23 日。项目规模采用各自发布时的口径。封面及过程图为原创示意，实验图按原论文数据重绘。
 
-[^openx]: {{ site.data.sources.openx.citation }}
-[^ego]: {{ site.data.sources.ego.citation }}
-[^agibot26]: {{ site.data.sources.agibot26.citation }}
-[^scale]: {{ site.data.sources.scale.citation }}
-[^droid]: {{ site.data.sources.droid.citation }}
-[^umi]: {{ site.data.sources.umi.citation }}
-[^mimic]: {{ site.data.sources.mimic.citation }}
-[^recap]: {{ site.data.sources.recap.citation }}
-[^agibot]: {{ site.data.sources.agibot.citation }}
-[^nda]: {{ site.data.sources.nda.citation }}
+{% include citations.md %}

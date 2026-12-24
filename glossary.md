@@ -1,11 +1,13 @@
 ---
 layout: guide
+lang: zh-CN
 permalink: /glossary/
 title: 术语表
 description: 从桌上的一只水瓶说起。先看机器人记录了什么，再看它怎样练习、怎样接受测试。
 ---
 
 ## 记录一次动作
+{: #recording }
 
 **具身数据（Embodied data）**\
 记录一个身体怎样感知环境、采取行动，以及行动带来什么变化的数据。比如机械臂抓水瓶时拍下的画面、夹爪开合的记录和瓶子是否被提起的结果。
@@ -22,6 +24,7 @@ description: 从桌上的一只水瓶说起。先看机器人记录了什么，�
 [看图：怎样读懂一条操作轨迹 →]({{ '/chapters/overview/' | relative_url }}#trajectory)
 
 ## 积累经验
+{: #learning }
 
 **遥操作（Teleoperation）**\
 人通过控制设备操纵机器人。例如，人移动手柄，机械臂跟着伸向水瓶。示范时真正接触水瓶的是机器人。
@@ -35,6 +38,7 @@ description: 从桌上的一只水瓶说起。先看机器人记录了什么，�
 [看图：获取操作经验的四种办法 →]({{ '/chapters/overview/' | relative_url }}#collection)
 
 ## 检验学到的本领
+{: #testing }
 
 **泛化（Generalization）**\
 把学到的本领用在训练时没遇到的情形中。换一只新瓶子和换一间新厨房，考的是两种不同的变化。

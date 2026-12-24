@@ -1,19 +1,20 @@
 ---
 layout: handbook
 ---
+{% assign ui = site.data.i18n[page.lang] %}
     <div class="cover">
       <div>
-        <div class="kicker">第 {{ page.chapter }} 篇<span></span>{{ page.topic }}</div>
+        <div class="kicker">{{ ui.chapter }}{{ page.chapter }}{{ ui.chapter_end }}<span></span>{{ page.topic }}</div>
         <h1>{{ page.headline }}</h1>
         <p>{{ page.description }}</p>
-        <div class="meta"><time datetime="{{ page.updated }}">{{ page.updated | date: '%Y 年 %m 月 %d 日' }}</time>　/　阅读约 {{ page.minutes }} 分钟</div>
+        <div class="meta"><time datetime="{{ page.updated }}">{{ page.updated | date: ui.date }}</time> · {{ page.minutes }}{{ ui.minutes }}</div>
       </div>
       <img src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt }}" width="620" height="410">
     </div>
     <div class="reading">
-      <nav aria-label="本篇目录">
+      <nav aria-label="{{ ui.contents }}">
         <details open>
-          <summary>本篇目录</summary>
+          <summary>{{ ui.contents }}</summary>
           <ol>
             {% assign sections = content | split: '<h2 id="' %}
             {% for section in sections offset:1 %}

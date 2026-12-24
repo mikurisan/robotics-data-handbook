@@ -1,23 +1,34 @@
-# 具身数据手册
+# Robotics Data Handbook · 具身数据手册
 
-面向没有机器人专业背景的读者，从日常动作出发，介绍具身数据的来源、用途与局限。
+A bilingual guide to how robots learn from experience, written for readers without a robotics background.
 
-**[手册首页](https://mikurisan.github.io/robotics-data-handbook/)** · [第一篇：机器人如何学会做事？](https://mikurisan.github.io/robotics-data-handbook/chapters/overview/) · [术语表](https://mikurisan.github.io/robotics-data-handbook/glossary/) · [资料索引](https://mikurisan.github.io/robotics-data-handbook/references/)
+从日常动作出发，向没有机器人专业背景的读者介绍具身数据的来源、用途与局限。
 
-## 编辑与核对
+| English | 简体中文 |
+| --- | --- |
+| [Handbook](https://mikurisan.github.io/robotics-data-handbook/en/) | [手册首页](https://mikurisan.github.io/robotics-data-handbook/zh/) |
+| [How do robots learn to do things?](https://mikurisan.github.io/robotics-data-handbook/en/chapters/overview/) | [机器人如何学会做事？](https://mikurisan.github.io/robotics-data-handbook/chapters/overview/) |
+| [Glossary](https://mikurisan.github.io/robotics-data-handbook/en/glossary/) | [术语表](https://mikurisan.github.io/robotics-data-handbook/glossary/) |
+| [References](https://mikurisan.github.io/robotics-data-handbook/en/references/) | [资料索引](https://mikurisan.github.io/robotics-data-handbook/references/) |
 
-- [首页](index.html) 按 `chapter` 排序，自动列出所有使用 `layout: essay` 的文章。新文章放入 [docs](docs)，参照[首篇](docs/01-overview.md)填写元数据，并从首页的规划列表中移除对应选题。
-- [术语表](glossary.md) 用日常例子解释文中概念。[来源数据](_data/sources.yml) 供文章脚注和[资料索引](references.html)共用。
-- [_includes](_includes) 存放轨迹、采集方式和实验图。实验图的条长由原始分数计算，修改数据时请同时核对图注和引用。
-- [_layouts/essay.html](_layouts/essay.html) 根据带有英文锚点的二级标题生成目录。样式和原创 SVG 位于 [assets](assets)。
+The root page defaults to English and remembers an explicit language choice in the browser. Language-specific URLs always open as requested. Existing Chinese article and guide links are unchanged.
 
-## 本地预览
+## Maintaining both editions · 双语维护
 
-使用 Ruby 3.3 和 Bundler，在仓库根目录执行：
+- Publish both versions together. Pair [English](docs/en/01-overview.md) and [Chinese](docs/01-overview.md) chapters using `layout: essay`, `lang: en` or `lang: zh-CN`, and matching `chapter`, `updated`, heading IDs and footnote IDs. Use `/en/chapters/<slug>/` and `/chapters/<slug>/`. The home pages list chapters automatically.
+- Edit shared labels, chart captions and planned topics in [_data/i18n](_data/i18n). Keep the numerical results in [_includes/scores.html](_includes/scores.html). Store each reference URL once in [_data/sources.yml](_data/sources.yml); both the reference index and footnotes use it.
+- 同一篇文章的中英文版本一起维护，保留相同的章节编号、更新日期、标题锚点和脚注标识。同步更新[英文术语表](en/glossary.md)和[中文术语表](glossary.md)。图表数值、来源链接只维护一份，标题、图注和资料说明分别翻译。
+- CI checks page pairs, interface keys, dates, anchors and figure structure before deployment. Review the actual wording and figures in both languages as part of each edit. 自动检查不能替代译文与事实核对。
+
+## Local preview · 本地预览
+
+Ruby 3.3 + Bundler:
 
 ```sh
 bundle install
+bundle exec jekyll build
+ruby _checks/bilingual.rb
 bundle exec jekyll serve
 ```
 
-访问 <http://localhost:4000/robotics-data-handbook/>。推送至 `main` 后，由仓库的 [Pages 工作流](.github/workflows/pages.yml) 构建并发布。
+Open <http://localhost:4000/robotics-data-handbook/>. The [Pages workflow](.github/workflows/pages.yml) deploys successful builds on `main`.

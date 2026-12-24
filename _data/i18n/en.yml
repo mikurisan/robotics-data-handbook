@@ -1,0 +1,49 @@
+title: Robotics Data Handbook
+home: /en/
+prefix: /en
+back: Handbook home
+chapters: Chapters
+glossary: Glossary
+references: References
+language: Language
+top: Back to top
+chapter: 'Chapter '
+chapter_end: ''
+minutes: ' min read'
+date: '%B %-d, %Y'
+contents: In this chapter
+kicker: A BEGINNER’S GUIDE
+intro: How do robots turn practice into skill? Explore where robotics data comes from, what it teaches a robot, and what it leaves out.
+alt: A robotic gripper lifts an orange block above an open book.
+start: Read Chapter 1
+upcoming: Topics in the works
+topics:
+  - How do we match camera frames to actions?
+  - Teleoperation — how do people guide robots through a task?
+  - From hands to grippers — how does a demonstration become data?
+tools: Reading tools
+terms_hint: Key terms, with everyday examples
+sources_hint: Papers and datasets by topic
+groups:
+  datasets: Datasets and collection sites
+  training: Demonstrations and training
+  testing: Experiments and evaluation
+track:
+  headings: [Time →, Approach, Grasp, Lift]
+  view: View
+  rows:
+    - [Gripper, Open, Closed, Closed]
+    - [Command, Close, Lift, Hold]
+    - [Bottle, On table, On table, Off table]
+  caption: 'Fig. 01 · Three moments in one trajectory. The labels stand in for sensor readings and numerical commands.'
+methods:
+  labels: [Teleoperation, Handheld tools, Simulation, Robot practice]
+  notes: [Guide a real robot, Record human motion, Vary the scene, Capture corrections]
+  caption: 'Fig. 03 · Four ways to gather experience. A single project can combine several of them.'
+scores:
+  heading: How well did the robot handle unfamiliar bottles?
+  metric: Training bottles / share of demos per bottle
+  average: Mean score out of 9
+  unit: ''
+  caption: 'Fig. 06 · Four results from Appendix G.3, Table 4. Researchers collected 120 demonstrations per bottle type, discarded invalid recordings, then sampled the percentages shown. The totals are close, not identical. A full bar represents 9 points.'
+  source: See source
