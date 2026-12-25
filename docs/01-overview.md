@@ -6,7 +6,7 @@ headline: How do robots learn to do things?
 chapter: '01'
 topic: The state of robotics data
 description: Where does a robot get the experience it needs to pour water? And what happens when you move it to a new kitchen?
-updated: '2026-12-23'
+updated: '2026-12-25'
 minutes: 10
 cover: /assets/images/pour.svg
 cover_alt: A robot arm tilts a clear plastic bottle and pours water into an orange cup.
@@ -80,7 +80,11 @@ The Universal Manipulation Interface (UMI) is a handheld gripper with a camera. 
 ### Generate new practice runs in simulation
 {: #simulation }
 
-Move the bottle ten centimeters to the left. The robot should reach ten centimeters farther left, but the cup hasn’t moved. Shifting the entire motion would make the robot miss the cup. Instead, we can break a demonstration into parts, adjust each part relative to the bottle or the cup, and try the result in a simulated kitchen.
+In a recorded demonstration, the robot picks up a bottle and brings the bottle opening directly over the center of a small cup. For the next run, move the bottle ten centimeters to the left but leave the cup where it is.
+
+What if we replay the whole demonstration ten centimeters to the left? The gripper picks up the bottle just fine. But the robot also starts pouring ten centimeters to the left of the cup’s center. The water lands on the table.
+
+Instead, we can split the demonstration into two parts. **Where to reach depends on the bottle. Where to pour depends on the cup.** We can have the robot pick up the bottle at its new spot, carry it to the same cup, and test the new motion in a simulated kitchen.
 
 Using a similar approach, the MimicGen team turned fewer than 200 human demonstrations into more than 50,000 examples across 18 tasks in simulators and the real world. That shows how much practice a small set of demonstrations can generate. Whether a virtual bottle buckles under pressure the way a real one does is a separate question.[^mimic]
 
